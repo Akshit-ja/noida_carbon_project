@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Test with Real JS Files</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .debug-console {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #000;
+            color: #0f0;
+            padding: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 11px;
+            z-index: 10000;
+        }
+        body { padding-bottom: 260px; }
+    </style>
+</head>
+<body>
+    <h1>🔬 Testing With Real JS Files</h1>
+    
+    <div style="padding: 20px; max-width: 600px; margin: 0 auto;">
+        <div style="background: white; padding: 20px; border-radius: 10px;">
+            <h2>Schedule Form (Using handleSchedule from dashboard.js)</h2>
+            <form id="scheduleForm" onsubmit="handleSchedule(event); return false;">
+                <div>
+                    <label>Job Size:</label>
+                    <input type="number" id="schedJobSize" value="50" required>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label>Location:</label>
+                    <select id="schedLocation" required>
+                        <option value="noida-delhi">Noida/Delhi</option>
+                    </select>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label>Model Type:</label>
+                    <select id="schedModelType" required>
+                        <option value="standard">Standard</option>
+                    </select>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label>Flexibility:</label>
+                    <input type="number" id="schedFlexibility" value="24" required>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button type="submit" style="background: #2d7d46; color: white; padding: 15px 30px; border: none; cursor: pointer;">
+                        Find Optimal Schedule
+                    </button>
+                </div>
+            </form>
+            
+            <div id="scheduleResults" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <div class="debug-console" id="debugConsole">
+        <div style="color: yellow; font-weight: bold;">🔬 DEBUG CONSOLE - Watch for errors</div>
+    </div>
+
+    <!-- Load real JS files with cache busting -->
+    <script src="auth.js?v=2"></script>
+    <script src="dashboard.js?v=2"></script>
+    <script src="motivation.js?v=2"></script>
+    
+    <script>
+        // Enhanced debug logger
+        const originalConsoleLog = console.log;
+        const originalConsoleError = console.error;
+        
+        function addToDebugConsole(message, color = '#0f0') {
+            const debugDiv = document.getElementById('debugConsole');
+            const entry = document.createElement('div');
+            entry.style.color = color;
+            entry.textContent = message;
+            debugDiv.appendChild(entry);
+            debugDiv.scrollTop = debugDiv.scrollHeight;
+        }
+        
+        // Intercept console logs
+        console.log = function(...args) {
+            originalConsoleLog.apply(console, args);
+            addToDebugConsole(args.join(' '), '#0f0');
+        };
+        
+        console.error = function(...args) {
+            originalConsoleError.apply(console, args);
+            addToDebugConsole('ERROR: ' + args.join(' '), '#f00');
+        };
+        
+        // Check if functions loaded
+        window.addEventListener('load', function() {
+            addToDebugConsole('=== PAGE LOADED ===', '#ff0');
+            addToDebugConsole('window.handleSchedule: ' + typeof window.handleSchedule, '#0ff');
+            addToDebugConsole('window.API_BASE: ' + window.API_BASE, '#0ff');
+            addToDebugConsole('window.getAuthHeaders: ' + typeof window.getAuthHeaders, '#0ff');
+            addToDebugConsole('localStorage.sessionToken: ' + localStorage.getItem('sessionToken'), '#0ff');
+            
+            if (typeof window.handleSchedule !== 'function') {
+                addToDebugConsole('⚠️ WARNING: handleSchedule is NOT a function!', '#f00');
+            }
+        });
+        
+        // Detect page unload
+        window.addEventListener('beforeunload', function() {
+            addToDebugConsole('❌ PAGE RELOADING!', '#f00');
+        });
+        
+        // Catch all errors
+        window.addEventListener('error', function(e) {
+            addToDebugConsole('❌ JS ERROR: ' + e.message + ' at ' + e.filename + ':' + e.lineno, '#f00');
+        });
+        
+        addToDebugConsole('🚀 Debug script loaded', '#0f0');
+    </script>
+</body>
+</html>

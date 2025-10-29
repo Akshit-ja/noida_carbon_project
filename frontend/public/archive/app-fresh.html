@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>GreenCompute - FRESH VERSION</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="authPage" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">🌍</span>
+                    <h1>GreenCompute</h1>
+                </div>
+                <p class="tagline">Sustainable AI for a Greener Tomorrow</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Welcome Back!</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label>📧 Email</label>
+                        <input type="email" id="loginEmail" value="demo@greencompute.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 Password</label>
+                        <input type="password" id="loginPassword" value="demo123" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="dashboard-page hidden">
+        <div class="dashboard-container">
+            <h1>🌍 GreenCompute Dashboard</h1>
+            
+            <!-- Schedule Form -->
+            <div style="background: white; padding: 20px; margin: 20px 0; border-radius: 10px;">
+                <h2>⏰ Carbon-Aware Task Scheduler</h2>
+                <form id="scheduleForm">
+                    <div style="margin: 10px 0;">
+                        <label>Job Size (GPU hours):</label>
+                        <input type="number" id="schedJobSize" value="50" required>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <label>Location:</label>
+                        <select id="schedLocation" required>
+                            <option value="noida-delhi">Noida/Delhi</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="bengaluru">Bengaluru</option>
+                        </select>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <label>Model Type:</label>
+                        <select id="schedModelType" required>
+                            <option value="standard">Standard</option>
+                            <option value="efficient">Efficient</option>
+                            <option value="quantized">Quantized</option>
+                        </select>
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <label>Flexibility (hours):</label>
+                        <input type="number" id="schedFlexibility" value="24" required>
+                    </div>
+                    <button type="submit" style="background: #2d7d46; color: white; padding: 15px 30px; border: none; cursor: pointer; margin-top: 10px;">
+                        🔍 Find Optimal Schedule
+                    </button>
+                </form>
+                <div id="scheduleResults" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inline JavaScript - No external files! -->
+    <script>
+        console.log('🚀 Application starting...');
+        
+        const API_BASE = 'http://localhost:5000';
+        let sessionToken = null;
+
+        // Login Handler
+        document.getElementById('loginFormElement').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            console.log('Login form submitted');
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    sessionToken = data.token;  // Backend returns 'token' not 'session_token'
+                    localStorage.setItem('sessionToken', sessionToken);
+                    console.log('✅ Login successful! Token:', sessionToken);
+                    console.log('✅ Token saved to localStorage');
+                    
+                    // Show dashboard
+                    document.getElementById('authPage').classList.add('hidden');
+                    document.getElementById('dashboardPage').classList.remove('hidden');
+                    alert('Login successful! ✅');
+                } else {
+                    alert('Login failed: ' + (data.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Failed to connect to server. Make sure backend is running on http://localhost:5000');
+            }
+        });
+
+        // Schedule Handler
+        document.getElementById('scheduleForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            console.log('✅ Schedule form submitted - NO RELOAD!');
+            
+            const jobSize = parseInt(document.getElementById('schedJobSize').value);
+            const location = document.getElementById('schedLocation').value;
+            const modelType = document.getElementById('schedModelType').value;
+            const flexibility = parseInt(document.getElementById('schedFlexibility').value);
+            
+            console.log('Form values:', { jobSize, location, modelType, flexibility });
+            
+            const token = sessionToken || localStorage.getItem('sessionToken');
+            
+            console.log('📡 About to send schedule request');
+            console.log('Token from variable:', sessionToken);
+            console.log('Token from localStorage:', localStorage.getItem('sessionToken'));
+            console.log('Token being used:', token);
+            
+            if (!token) {
+                alert('Please login first!');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/schedule`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        job_size: jobSize,
+                        location: location,
+                        model_type: modelType,
+                        flexibility_hours: flexibility
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    console.log('✅ Schedule response:', data);
+                    document.getElementById('scheduleResults').innerHTML = `
+                        <div style="background: #e8f5e9; padding: 20px; border-radius: 10px;">
+                            <h3>✅ Optimal Schedule Found!</h3>
+                            <p><strong>Best Time:</strong> ${data.recommended_hour}:00</p>
+                            <p><strong>Carbon Emissions:</strong> ${data.carbon_emissions?.toFixed(2)} kg CO₂</p>
+                            <p><strong>Savings:</strong> ${data.carbon_saved?.toFixed(2)} kg CO₂</p>
+                        </div>
+                    `;
+                    alert('Schedule optimization complete! ✅');
+                } else {
+                    alert('Schedule failed: ' + (data.message || 'Unknown error'));
+                    console.error('Schedule error:', data);
+                }
+            } catch (error) {
+                console.error('Schedule error:', error);
+                alert('Failed to connect to server');
+            }
+        });
+
+        console.log('✅ All event listeners attached');
+        console.log('Ready to test!');
+    </script>
+</body>
+</html>

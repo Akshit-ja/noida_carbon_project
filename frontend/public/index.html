@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="description" content="GreenCompute - Sustainable AI & Carbon-Aware Task Scheduling">
+    <title>GreenCompute - Sustainable Computing Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Motivational Popup -->
+    <div id="motivationPopup" class="popup hidden">
+        <div class="popup-content">
+            <span class="popup-close" onclick="closePopup()">&times;</span>
+            <div class="popup-icon">🌱</div>
+            <h2 id="popupTitle">Great Job!</h2>
+            <p id="popupMessage">You're making the world greener!</p>
+        </div>
+    </div>
+
+    <!-- Login/Register Page -->
+    <div id="authPage" class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">🌍</span>
+                    <h1>GreenCompute</h1>
+                </div>
+                <p class="tagline">Sustainable AI for a Greener Tomorrow</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Welcome Back!</h2>
+                <p class="form-subtitle">Continue your journey to sustainable computing</p>
+                
+                <form id="loginFormElement" onsubmit="handleLogin(event); return false;">
+                    <div class="form-group">
+                        <label for="loginEmail">
+                            <span class="label-icon">📧</span> Email
+                        </label>
+                        <input type="email" id="loginEmail" placeholder="company@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">
+                            <span class="label-icon">🔒</span> Password
+                        </label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span>Login</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+                
+                <p class="form-switch">
+                    New to GreenCompute? 
+                    <a href="#" onclick="showRegister()">Create Account</a>
+                </p>
+
+                <!-- Demo Credentials -->
+                <div class="demo-credentials">
+                    <p><strong>Demo Account:</strong></p>
+                    <p>Email: demo@greencompute.com</p>
+                    <p>Password: demo123</p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form hidden">
+                <h2>Join GreenCompute</h2>
+                <p class="form-subtitle">Start your sustainable computing journey today!</p>
+                
+                <form id="registerFormElement" onsubmit="handleRegister(event); return false;">
+                    <div class="form-group">
+                        <label for="regCompany">
+                            <span class="label-icon">🏢</span> Company Name
+                        </label>
+                        <input type="text" id="regCompany" placeholder="Your Company Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regEmail">
+                            <span class="label-icon">📧</span> Email
+                        </label>
+                        <input type="email" id="regEmail" placeholder="company@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPassword">
+                            <span class="label-icon">🔒</span> Password
+                        </label>
+                        <input type="password" id="regPassword" placeholder="Create a password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span>Create Account</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+                
+                <p class="form-switch">
+                    Already have an account? 
+                    <a href="#" onclick="showLogin()">Login</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Features Showcase -->
+        <div class="features-showcase">
+            <h3>🌿 Why GreenCompute?</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h4>Smart Scheduling</h4>
+                    <p>Run tasks when renewable energy is abundant</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h4>ML Model Optimizer</h4>
+                    <p>Choose the greenest model for your data</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Carbon Tracking</h4>
+                    <p>Monitor your environmental impact</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h4>Multi-Location</h4>
+                    <p>Deploy where carbon intensity is lowest</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (Hidden until login) -->
+    <div id="dashboard" class="dashboard hidden">
+        <!-- Navigation Header -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo-icon">🌍</span>
+                <span class="brand-name">GreenCompute</span>
+            </div>
+            
+            <div class="nav-user">
+                <div class="user-info">
+                    <span id="companyName">GreenTech Solutions</span>
+                    <span class="carbon-badge" id="carbonSaved">0 kg CO₂ saved</span>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card green">
+                    <div class="stat-icon">🌱</div>
+                    <div class="stat-content">
+                        <h3 id="totalCarbonSaved">0</h3>
+                        <p>kg CO₂ Saved</p>
+                    </div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-content">
+                        <h3 id="totalTasks">0</h3>
+                        <p>Tasks Optimized</p>
+                    </div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-icon">🌳</div>
+                    <div class="stat-content">
+                        <h3 id="treesEquivalent">0</h3>
+                        <p>Trees Planted Equivalent</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Scheduler -->
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="title-icon">⏰</span>
+                    Carbon-Aware Task Scheduler
+                </h2>
+                <p class="section-subtitle">Schedule your workloads when renewable energy is most abundant</p>
+                
+                <form id="scheduleForm" class="feature-form" onsubmit="handleSchedule(event); return false;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="schedJobSize">Job Size (GPU hours)</label>
+                            <input type="number" id="schedJobSize" min="1" value="50" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="schedLocation">Location</label>
+                            <select id="schedLocation" required>
+                                <option value="bengaluru">🌿 Bengaluru (Cleanest - 650 gCO₂/kWh)</option>
+                                <option value="mumbai">🌊 Mumbai (700 gCO₂/kWh)</option>
+                                <option value="noida-delhi" selected>🏙️ Noida/Delhi (750 gCO₂/kWh)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="schedModelType">Model Type</label>
+                            <select id="schedModelType" required>
+                                <option value="quantized">⚡ Quantized (Most Efficient)</option>
+                                <option value="efficient">✨ Efficient (Balanced)</option>
+                                <option value="standard" selected>🎯 Standard (Full Accuracy)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="schedFlexibility">Flexibility (hours)</label>
+                            <input type="number" id="schedFlexibility" min="1" max="168" value="24" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <span>Find Optimal Schedule</span>
+                        <span class="btn-icon">🔍</span>
+                    </button>
+                </form>
+                
+                <div id="scheduleResults" class="results-area"></div>
+            </div>
+
+            <!-- ML Model Optimizer -->
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="title-icon">🤖</span>
+                    ML Model Optimizer
+                </h2>
+                <p class="section-subtitle">Get recommendations for the most carbon-efficient ML model</p>
+                
+                <form id="optimizerForm" class="feature-form" onsubmit="handleOptimizer(event); return false;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="datasetSize">Dataset Size (GB)</label>
+                            <input type="number" id="datasetSize" min="0.1" step="0.1" value="5.0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dataType">Data Type</label>
+                            <select id="dataType" required>
+                                <option value="tabular">📊 Tabular Data</option>
+                                <option value="image">🖼️ Images</option>
+                                <option value="text">📝 Text</option>
+                                <option value="time_series">📈 Time Series</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="useCase">Use Case</label>
+                            <select id="useCase" required>
+                                <option value="production" selected>🚀 Production</option>
+                                <option value="inference">⚡ Inference</option>
+                                <option value="training">🎓 Training</option>
+                                <option value="research">🔬 Research</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="accuracyReq">Minimum Accuracy (%)</label>
+                            <input type="number" id="accuracyReq" min="50" max="100" value="90" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <span>Get ML Model Recommendation</span>
+                        <span class="btn-icon">🎯</span>
+                    </button>
+                </form>
+                
+                <div id="optimizerResults" class="results-area"></div>
+            </div>
+
+            <!-- Model Comparison -->
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="title-icon">📊</span>
+                    Model Comparison
+                </h2>
+                <p class="section-subtitle">Compare carbon emissions across different model types</p>
+                
+                <form id="compareForm" class="feature-form" onsubmit="handleCompare(event); return false;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="compareJobSize">Job Size (GPU hours)</label>
+                            <input type="number" id="compareJobSize" min="1" value="50" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="compareLocation">Location</label>
+                            <select id="compareLocation" required>
+                                <option value="bengaluru">Bengaluru</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="noida-delhi" selected>Noida/Delhi</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="compareTasks">Number of Tasks</label>
+                            <input type="number" id="compareTasks" min="1" value="3" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <span>Compare Models</span>
+                        <span class="btn-icon">⚖️</span>
+                    </button>
+                </form>
+                
+                <div id="compareResults" class="results-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js?v=FINAL_FIX_V2"></script>
+    <script src="dashboard.js?v=FINAL_FIX_V2"></script>
+    <script src="motivation.js?v=FINAL_FIX_V2"></script>
+</body>
+</html>

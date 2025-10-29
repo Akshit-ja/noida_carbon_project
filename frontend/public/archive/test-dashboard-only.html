@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <title>Test Dashboard.js Only</title>
+</head>
+<body>
+    <h1>Testing if dashboard.js loads</h1>
+    <div id="output" style="font-family: monospace; white-space: pre; background: #000; color: #0f0; padding: 20px;"></div>
+    
+    <script>
+        // Capture all console.log
+        const output = document.getElementById('output');
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            output.textContent += args.join(' ') + '\n';
+        };
+        
+        console.log('=== STARTING TEST ===');
+        console.log('Time: ' + new Date().toISOString());
+    </script>
+    
+    <!-- Load ONLY dashboard.js -->
+    <script src="dashboard.js?nocache=<?php echo time(); ?>"></script>
+    
+    <script>
+        console.log('\n=== AFTER LOADING dashboard.js ===');
+        console.log('window.handleSchedule type: ' + typeof window.handleSchedule);
+        console.log('window.handleOptimizer type: ' + typeof window.handleOptimizer);
+        console.log('window.handleCompare type: ' + typeof window.handleCompare);
+        
+        if (typeof window.handleSchedule === 'function') {
+            console.log('✅ SUCCESS! Functions are loaded!');
+        } else {
+            console.log('❌ FAILED! Functions are NOT loaded!');
+            console.log('Dashboard.js either did not load or had an error');
+        }
+    </script>
+</body>
+</html>

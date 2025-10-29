@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test - Form Submit Prevention</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f0f0f0; }
+        .test-form { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        button { background: #2d7d46; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        .log { background: #f5f5f5; padding: 15px; margin-top: 20px; max-height: 400px; overflow-y: auto; }
+        .log-entry { margin: 5px 0; font-family: monospace; font-size: 12px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Form Submit Test</h1>
+    
+    <div class="test-form">
+        <h2>Test 1: Inline onsubmit with return false</h2>
+        <form onsubmit="testSubmit1(event); return false;">
+            <input type="text" placeholder="Enter something..." required>
+            <button type="submit">Submit Test 1</button>
+        </form>
+    </div>
+
+    <div class="test-form">
+        <h2>Test 2: Event listener</h2>
+        <form id="testForm2">
+            <input type="text" placeholder="Enter something..." required>
+            <button type="submit">Submit Test 2</button>
+        </form>
+    </div>
+
+    <div class="test-form">
+        <h2>Test 3: window function</h2>
+        <form onsubmit="window.testSubmit3(event); return false;">
+            <input type="text" placeholder="Enter something..." required>
+            <button type="submit">Submit Test 3</button>
+        </form>
+    </div>
+
+    <div class="log">
+        <h3>Event Log:</h3>
+        <div id="logOutput"></div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('logOutput');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry ' + type;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function testSubmit1(event) {
+            log('✅ Test 1 function called!', 'success');
+            event.preventDefault();
+            log('✅ Test 1 preventDefault() called', 'success');
+            alert('Test 1: Form submitted without page reload! ✅');
+        }
+
+        function testSubmit2(event) {
+            log('✅ Test 2 function called!', 'success');
+            event.preventDefault();
+            log('✅ Test 2 preventDefault() called', 'success');
+            alert('Test 2: Form submitted without page reload! ✅');
+        }
+
+        window.testSubmit3 = function(event) {
+            log('✅ Test 3 window function called!', 'success');
+            event.preventDefault();
+            log('✅ Test 3 preventDefault() called', 'success');
+            alert('Test 3: Form submitted without page reload! ✅');
+        };
+
+        // Attach event listener to form 2
+        document.getElementById('testForm2').addEventListener('submit', testSubmit2);
+
+        // Log page load
+        log('🚀 Test page loaded successfully', 'success');
+        log('Available functions:', 'info');
+        log(`- testSubmit1: ${typeof testSubmit1}`, 'info');
+        log(`- testSubmit2: ${typeof testSubmit2}`, 'info');
+        log(`- window.testSubmit3: ${typeof window.testSubmit3}`, 'info');
+    </script>
+</body>
+</html>
